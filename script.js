@@ -1,7 +1,7 @@
-const searchInput = document.grtElementById("searchInput");
-const loading = document.grtElementById("Loading");
-const erroe = document.grtElementById("Error");
-const userContainer = document.grtElementById("UserContainer");
+const searchInput = document.getElementById("searchInput");
+const loading = document.getElementById("loading");
+const error = document.getElementById("error");
+const userContainer = document.getElementById("userContainer");
 const API_URL = "https://jsonplaceholder.typicode.com/users";
 
 async function fetchUsers(){
@@ -11,26 +11,27 @@ async function fetchUsers(){
     if(!response.ok){
       throw new Error("failed to fetch users");
     }
-    const users = await response,json();
+    const users = await response.json();
     displayUsers(users);
   }
   catch(err){
     error.textContent = err.message;
   }
   finally{
-    loading.style.display = "none";
+    loading.style.display="none";
   }
 }
 fetchUsers();
-function displayUsers(users){
-  userContainer.innerHTML="";
-  user.forEach(user => {
-    const userCard= document.createElemnt("div");
-    userCard.innerHTML =`<h3>${user.name}</h3>
-                         <p>${user.email}</p>
-                         <p>${user.username}</p>
-                         <p>${user.address.city}</p>
-                         `;
-    userContainer.appemdchild(usercard);
+function displayUsers(users) {
+  userContainer.innerHTML = "";
+  users.forEach(user => {
+    const userCard = document.createElement("div");
+    userCard.innerHTML = `
+      <h3>${user.name}</h3>
+      <p>${user.email}</p>
+      <p>${user.username}</p>
+      <p>${user.address.city}</p>
+    `;
+    userContainer.appendChild(userCard);
   });
 }
